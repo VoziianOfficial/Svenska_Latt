@@ -135,7 +135,7 @@
 #page .pronouns-lesson .pron-model {white-space:pre-line}
 
 /* Lesson 5: explicit four-form noun tables. Other grammar tables keep their layout. */
-#page [data-grammar-lesson="lesson-5"] .noun-paradigms {max-width:920px;margin:24px auto 30px;min-width:0;scroll-margin-top:140px}
+#page :is([data-grammar-lesson="lesson-5"],[data-grammar-lesson="lesson-6"]) .noun-paradigms {max-width:920px;margin:24px auto 30px;min-width:0;scroll-margin-top:140px}
 #page .pronouns-lesson .noun-paradigms h3 {font-size:18px;margin:0 0 10px}
 #page .pronouns-lesson .noun-legend {display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 12px;color:var(--pron-muted);font-size:12px}
 #page .pronouns-lesson .noun-legend p {margin:0;line-height:1.5;flex:1 1 260px}
@@ -176,9 +176,15 @@
 }
 @media(max-width:639px) {
  #page .pronouns-lesson .noun-paradigms tbody {grid-template-columns:minmax(0,1fr);gap:10px}
- #page [data-grammar-lesson="lesson-5"] .noun-paradigms {margin:20px 0 24px}
+ #page :is([data-grammar-lesson="lesson-5"],[data-grammar-lesson="lesson-6"]) .noun-paradigms {margin:20px 0 24px}
 }
 @media(max-width:359px) {
  #page .pronouns-lesson .noun-paradigms tbody .noun-form {padding:7px 6px}
  #page .pronouns-lesson .noun-form-audio {flex-wrap:wrap;justify-content:flex-start;column-gap:6px;row-gap:2px}
 }
+
+/* Lesson 6: keep all four forms visible and emphasise definiteness. */
+#page [data-noun-focus="definite"] .noun-definite {background:#edf3e7}
+#page [data-noun-focus="definite"] .noun-definite .noun-form-word {font-weight:650;color:#31513b}
+#page [data-noun-focus="definite"] .noun-definite .noun-ending {background:#d5e5cc;color:#294735;font-weight:750}
+#page [data-noun-focus="definite"] thead tr:nth-child(2) th:nth-child(even) {background:#dfead6;color:#31513b}
