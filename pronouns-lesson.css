@@ -1,4 +1,4 @@
-/* lesson-3 only: warm surfaces and sage accents from the existing site. */
+/* Shared grammar chapters: warm surfaces and sage accents from the existing site. */
 #page .pronouns-lesson {--pron-ink:#3c5144;--pron-muted:#667265;--pron-paper:#fffaf2;--pron-edge:#dddccd;--pron-sage:#e9eee2;min-width:0;max-width:100%}
 #page .pronouns-lesson :is(p,li,td,dd,label,legend) {line-height:1.75}
 #page .pronouns-lesson :is(p,h2,h3,h4,td,th,span,label,legend) {overflow-wrap:anywhere}
@@ -188,3 +188,11 @@
 #page [data-noun-focus="definite"] .noun-definite .noun-form-word {font-weight:650;color:#31513b}
 #page [data-noun-focus="definite"] .noun-definite .noun-ending {background:#d5e5cc;color:#294735;font-weight:750}
 #page [data-noun-focus="definite"] thead tr:nth-child(2) th:nth-child(even) {background:#dfead6;color:#31513b}
+
+/* The lesson-7 preview shares practice controls and never displays reward UI. */
+#page .pron-preview progress {display:block;width:100%;height:8px;margin:12px 0 24px;accent-color:#667c58}
+#page .pron-preview-progress {color:var(--pron-muted);font-weight:650;margin-bottom:0}
+#page .pron-preview-result {padding:18px;border:1px solid var(--pron-edge);border-radius:14px;background:var(--pron-sage);margin-bottom:18px}
+#page .pron-preview-review>summary {cursor:pointer;padding:14px 0;min-height:44px}
+#page .pron-preview .pron-task {margin-bottom:18px}
+#page .pron-preview .pron-option:has(input:checked) {opacity:1}
