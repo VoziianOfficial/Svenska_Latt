@@ -7,7 +7,7 @@ const baselineRef='534bae10ef9122b96601599df24872088d6704e6';
 const head=n=>cp.execFileSync('git',['show',baselineRef+':'+n],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});
 const lessons=JSON.parse(read('lessons.json')),published=JSON.parse(head('lessons.json')),lesson=lessons.find(l=>l.id==='lesson-7'),c=lesson.questionsChapter,f=c.previewTest,langs=['ru','uk','en','sv'];
 assert.equal(lessons.length,published.length);assert.equal(lessons.filter(l=>l.id==='lesson-7').length,1);
-for(const old of published){const current=lessons.find(l=>l.id===old.id);assert.deepEqual(current.questions,old.questions,old.id+' historical questions');assert.deepEqual(old.id==='lesson-7'?Object.fromEntries(Object.entries(current).filter(([k])=>k!=='questionsChapter')):current,old,old.id+' published content');}
+for(const old of published){const current=lessons.find(l=>l.id===old.id);assert.deepEqual(current.questions,old.questions,old.id+' historical questions');assert.deepEqual(old.id==='lesson-7'?Object.fromEntries(Object.entries(current).filter(([k])=>k!=='questionsChapter')):old.id==='lesson-8'?Object.fromEntries(Object.entries(current).filter(([k])=>k!=='numbersTimeChapter')):current,old,old.id+' published content');}
 assert.equal(lesson.questions.length,10);assert(!c.finalTest);assert.equal(f.assessment,'local-preview');for(const k of ['capability','resultKey','rewardQuizId'])assert(!(k in f));
 assert.equal(c.questions.length,40);assert.equal(f.questions.length,24);assert.equal(f.questionCount,24);assert.equal(f.passPercent,80);assert.equal(c.dialogues.length,4);assert.equal(c.tables.length,6);assert.equal(c.writing.length,4);assert.equal(c.reading.lines.length,14);
 assert.equal(c.sections.flatMap(s=>s.rules).length,12);
