@@ -16,7 +16,8 @@ const sourceSnapshot=JSON.stringify(lessons);
 let checkedRules=0,checkedExamples=0,checkedReadingLines=0;
 
 for(const source of lessons){
- if(source.nounsChapter||source.pronunciationChapter||source.greetingsChapter||source.pronounsChapter||source.learningV2?.sections){checkedRules+=(source.nounsChapter?source.nounsChapter.sections.flatMap(s=>s.rules).length:source.learningV2?.sections?source.learningV2.sections.flatMap(s=>s.rules).length:source.pronounsChapter?source.pronounsChapter.sections.flatMap(s=>s.rules).length:source.rules.length);continue;} // Dedicated chapter/locale coverage: alphabet-pronunciation.cjs / greetings-introduction.cjs.
+ const chapter=source.numbersTimeChapter||source.questionsChapter||source.bestamdChapter||source.nounsChapter||source.pronounsChapter||source.learningV2;
+ if(chapter?.sections||source.pronunciationChapter||source.greetingsChapter){checkedRules+=chapter?.sections?chapter.sections.flatMap(s=>s.rules).length:source.rules.length;continue;} // Dedicated chapters have their own localization and rendered-content tests.
  run(`var lesson=LESSONS.find(item=>item.id==='${source.id}');route='lesson';routeParam=lesson.id`);
  const structure=[];
  for(const language of ['ru','en','sv','uk']){
@@ -87,4 +88,4 @@ for(const language of ['en','sv','uk','ru']){
  assert.equal(occurrences(run('renderedLesson'),'class="rule-chapter"'),lessons[49].rules.length);
 }
 assert.equal(run('JSON.stringify(LESSONS)'),sourceSnapshot,'Localization mutated the source lessons');
-console.log(`PASS: ${lessons.length-2} standard lesson layouts A–D + all 50 rules references, ${checkedRules} full rules, ${checkedExamples} examples, ${checkedReadingLines} reading lines; equal content in all 4 languages and rules reference`);
+console.log(`PASS: ${lessons.filter(l=>!l.numbersTimeChapter&&!l.questionsChapter&&!l.bestamdChapter&&!l.nounsChapter&&!l.pronunciationChapter&&!l.greetingsChapter&&!l.pronounsChapter&&!l.learningV2?.sections).length} standard lesson layouts A–D + all 50 rules references, ${checkedRules} full rules, ${checkedExamples} examples, ${checkedReadingLines} reading lines; equal content in all 4 languages and rules reference`);
