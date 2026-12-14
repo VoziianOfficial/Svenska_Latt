@@ -1,6 +1,6 @@
 /* Change RELEASE for a manual release. scripts/build_deploy.py derives it from
    the complete deployment content, so each changed publication gets new caches. */
-const RELEASE = '2026-11-27-bestamd-form-025';
+const RELEASE = '2026-12-12-lesson-8-tables-audio';
 const APP_CACHE = `svenska-latt-${RELEASE}-shell`;
 const PHOTO_CACHE = `svenska-latt-${RELEASE}-photos`;
 const PHOTO_LIMIT = 150;
@@ -11,7 +11,9 @@ self.addEventListener('install', event => {
    event.waitUntil(caches.open(APP_CACHE).then(cache => cache.addAll(FILES.map(file => new Request(new URL(file, self.registration.scope), { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('svenska-latt-') && ![APP_CACHE, PHOTO_CACHE].includes(key)).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+   // Only replace public asset caches; progress/outbox caches belong to their
+   // owners and must survive an application update.
+   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => /^svenska-latt-.+-(shell|photos)$/.test(key) && ![APP_CACHE, PHOTO_CACHE].includes(key)).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 async function cachePhoto(request) {
    const store = await caches.open(PHOTO_CACHE);
