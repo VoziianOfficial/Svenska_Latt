@@ -39,6 +39,9 @@ async function load(handlers,path,destination='image',method='GET'){
 (async()=>{
  const handlers=worker(source);
  await caches.open('svenska-latt-v45-shell');await caches.open('svenska-latt-v23-photos');await caches.open('unrelated-cache');
+ for(const name of ['svenska-latt-progress','svenska-latt-sync-queue']){
+  const cache=await caches.open(name);await cache.put('user-state',new Response('preserved'));
+ }
  await lifecycle(handlers.install);
  const shellName=(await caches.keys()).find(n=>n===`svenska-latt-${release}-shell`);
  assert(shellName);
@@ -76,6 +79,7 @@ async function load(handlers,path,destination='image',method='GET'){
  const updated=worker(source.replace(release,'test-next-release'));
  await lifecycle(updated.install);await lifecycle(updated.activate);
  assert(!stores.has(photoName));assert(!stores.has(shellName));assert(stores.has('unrelated-cache'));
+ for(const name of ['svenska-latt-progress','svenska-latt-sync-queue'])assert.equal(await (await (await caches.open(name)).match('user-state')).text(),'preserved','user caches survive both activations');
  await load(updated,'assets/flashcards/photo-204.webp');
  assert.equal(stores.get('svenska-latt-test-next-release-photos').size,1);
  const localOrigin='http://127.0.0.1:8765';

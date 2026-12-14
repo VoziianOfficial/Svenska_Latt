@@ -25,7 +25,8 @@ for(const k of ['title','startLabel','notice','passed','retry','nextLabel','fini
 // Preserve the installed runtime version; practice additions do not alter its contract.
 assert.equal(read('app.js').match(/version:'(static-[^']+)'/)[1],head('app.js').match(/version:'(static-[^']+)'/)[1]);
 // All pre-existing SQL and runtime persistence files are untouched.
-for(const n of ['supabase-progress.js','supabase-rpc.js','supabase-client.js','server.py','sw.js','scripts/quiz_catalog.cjs','scripts/check_supabase_manifest.py'])assert.equal(read(n),head(n),n+' changed');
+// Public shell upgrades are covered by service-worker.cjs; user persistence is frozen.
+for(const n of ['supabase-progress.js','supabase-rpc.js','supabase-client.js','server.py','scripts/quiz_catalog.cjs','scripts/check_supabase_manifest.py'])assert.equal(read(n),head(n),n+' changed');
 assert.equal(cp.execFileSync('git',['diff','--name-only','HEAD','--','supabase'],{cwd:root,encoding:'utf8'}),'');
 const latest=read('supabase/migrations/202611270024_noun_tables.sql');assert.match(latest,/"lesson-8": 10/);assert(!latest.includes(f.id));
 function environment(baseline=false){
